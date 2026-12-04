@@ -1,0 +1,25 @@
+# Gowin IDE ビルド生成物（論理合成・配置配線・ビットストリーム等）
+impl/
+
+# ユーザー固有のIDE設定・履歴ファイル
+*.gprj.user
+
+# IPコア生成時の一時・レポートファイル（必要に応じて調整）
+*.log
+*.rpt
+*.html
+*.xml
+!*.gprj
+
+# シミュレーション出力・波形データ
+sim/
+*.vcd
+*.wlf
+*.ghw
+transcript
+vsim.wlf
+
+# OS固有の不要ファイル
+.DS_Store
+Thumbs.db
+

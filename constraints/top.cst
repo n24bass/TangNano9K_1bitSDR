@@ -1,0 +1,41 @@
+// Tang Nano 9K / GW1NR-LV9QN88PC6/I5 package pin constraints.
+// Pin numbers below are FPGA package pins, not J5 connector pin numbers.
+IO_LOC  "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+
+// LED Bank 3 1.8V
+IO_LOC "led_n[5]" 16;
+IO_PORT "led_n[5]" IO_TYPE=LVCMOS18 PULL_MODE=UP DRIVE=8 BANK_VCCIO=1.8;
+IO_LOC "led_n[4]" 15;
+IO_PORT "led_n[4]" IO_TYPE=LVCMOS18 PULL_MODE=UP DRIVE=8 BANK_VCCIO=1.8;
+IO_LOC "led_n[3]" 14;
+IO_PORT "led_n[3]" IO_TYPE=LVCMOS18 PULL_MODE=UP DRIVE=8 BANK_VCCIO=1.8;
+IO_LOC "led_n[2]" 13;
+IO_PORT "led_n[2]" IO_TYPE=LVCMOS18 PULL_MODE=UP DRIVE=8 BANK_VCCIO=1.8;
+IO_LOC "led_n[1]" 11;
+IO_PORT "led_n[1]" IO_TYPE=LVCMOS18 PULL_MODE=UP DRIVE=8 BANK_VCCIO=1.8;
+IO_LOC "led_n[0]" 10;
+IO_PORT "led_n[0]" IO_TYPE=LVCMOS18 PULL_MODE=UP DRIVE=8 BANK_VCCIO=1.8;
+
+// USB-UART bridge: FPGA TX=package 18, FPGA RX=package 19. Bank2 3.3V
+IO_LOC  "uart_tx" 17;
+IO_PORT "uart_tx" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC  "uart_rx" 18;
+IO_PORT "uart_rx" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// User button input net PIN3: package pin 4, active low, 1.8 V bank.
+IO_LOC  "rst_n" 4;
+IO_PORT "rst_n" IO_TYPE=LVCMOS18 PULL_MODE=UP;
+
+// Differential RF input pair: J5-11/J5-12 = package pins 33/34 (BANK2, 3.3 V).
+IO_LOC  "rf_p" 33;
+IO_PORT "rf_p" IO_TYPE=LVDS25E PULL_MODE=NONE;
+IO_LOC  "rf_n" 34;
+// IO_PORT "rf_n" IO_TYPE=LVDS25E PULL_MODE=NONE;
+
+// Feedback/audio outputs: J5-7/J5-9 = package pins 28/30.
+IO_LOC  "rf_feedback" 28;
+IO_PORT "rf_feedback" IO_TYPE=LVCMOS33 DRIVE=4 PULL_MODE=NONE;
+
+IO_LOC  "audio_pwm" 30;
+IO_PORT "audio_pwm" IO_TYPE=LVCMOS33 DRIVE=8 PULL_MODE=NONE;
